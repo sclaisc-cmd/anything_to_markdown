@@ -5,6 +5,8 @@ Anything to Markdown uses the following open-source libraries (listed with their
 | Package | License |
 | :--- | :--- |
 | `markitdown` | MIT |
+| `customtkinter` | MIT |
+| `darkdetect` | BSD-3-Clause |
 | `magika` | Apache-2.0 |
 | `onnxruntime` | MIT |
 | `pdfminer.six` | MIT |

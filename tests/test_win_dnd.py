@@ -7,6 +7,9 @@ import sys
 import tkinter as tk
 import unittest
 
+import customtkinter as ctk
+
+from src.app import AnythingToMarkdownApp
 from src.win_dnd import WM_DROPFILES, enable_file_drop
 
 
@@ -60,6 +63,44 @@ class WinDndTests(unittest.TestCase):
         root.mainloop()
 
         self.assertEqual(received, [expected_path])
+
+    def test_customtkinter_app_mini_floating_mode_toggle(self) -> None:
+        ctk.set_appearance_mode("dark")
+        ctk.set_default_color_theme("blue")
+        root = ctk.CTk()
+        root.withdraw()
+        try:
+            app = AnythingToMarkdownApp(root)
+            root.update()
+            self.assertFalse(app.is_mini_mode)
+            self.assertEqual(app.full_frame.winfo_manager(), "pack")
+            self.assertEqual(app.mini_frame.winfo_manager(), "")
+
+            app._enter_mini_mode()
+            root.update()
+            self.assertTrue(app.is_mini_mode)
+            self.assertTrue(bool(root.attributes("-topmost")))
+            self.assertEqual(app.mini_frame.winfo_manager(), "pack")
+            self.assertEqual(app.full_frame.winfo_manager(), "")
+
+            app._exit_mini_mode()
+            root.update()
+            self.assertFalse(app.is_mini_mode)
+            self.assertFalse(bool(root.attributes("-topmost")))
+            self.assertEqual(app.full_frame.winfo_manager(), "pack")
+            self.assertEqual(app.mini_frame.winfo_manager(), "")
+
+            self.assertEqual(app.appearance_mode, "dark")
+            app._toggle_theme()
+            root.update()
+            self.assertEqual(app.appearance_mode, "light")
+            self.assertEqual(ctk.get_appearance_mode(), "Light")
+            app._toggle_theme()
+            root.update()
+            self.assertEqual(app.appearance_mode, "dark")
+            self.assertEqual(ctk.get_appearance_mode(), "Dark")
+        finally:
+            root.destroy()
 
 
 if __name__ == "__main__":
